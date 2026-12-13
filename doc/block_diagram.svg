@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="Helvetica, Arial, sans-serif">
+  <title>APB-controlled SPI master block diagram</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#444" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="560" fill="#ffffff"/>
+
+  <!-- DUT boundary -->
+  <rect x="170" y="40" width="560" height="440" rx="14" fill="none" stroke="#888" stroke-dasharray="6 5"/>
+  <text x="715" y="62" text-anchor="end" font-size="14" font-weight="bold" fill="#333">apb_spi_master (DUT)</text>
+
+  <!-- external -->
+  <rect x="20" y="150" width="120" height="70" rx="8" fill="#f1efe8" stroke="#5f5e5a"/>
+  <text x="80" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c2c2a">CPU</text>
+  <text x="80" y="200" text-anchor="middle" font-size="12" fill="#5f5e5a">APB master</text>
+
+  <rect x="760" y="250" width="120" height="70" rx="8" fill="#f1efe8" stroke="#5f5e5a"/>
+  <text x="820" y="280" text-anchor="middle" font-size="14" font-weight="bold" fill="#2c2c2a">SPI slave</text>
+  <text x="820" y="300" text-anchor="middle" font-size="12" fill="#5f5e5a">external device</text>
+
+  <!-- APB side (purple) -->
+  <rect x="195" y="80" width="200" height="70" rx="8" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="295" y="108" text-anchor="middle" font-size="14" font-weight="bold" fill="#26215c">apb_regs</text>
+  <text x="295" y="128" text-anchor="middle" font-size="12" fill="#3c3489">APB i/f + register file</text>
+
+  <rect x="195" y="190" width="200" height="60" rx="8" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="295" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#26215c">Interrupt logic</text>
+  <text x="295" y="236" text-anchor="middle" font-size="12" fill="#3c3489">INT_EN / INT_STAT (W1C)</text>
+
+  <!-- SPI side (teal) -->
+  <rect x="430" y="80" width="130" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="495" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#04342c">TX FIFO</text>
+  <text x="495" y="125" text-anchor="middle" font-size="12" fill="#085041">8 x 32</text>
+
+  <rect x="430" y="380" width="130" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="495" y="406" text-anchor="middle" font-size="14" font-weight="bold" fill="#04342c">RX FIFO</text>
+  <text x="495" y="425" text-anchor="middle" font-size="12" fill="#085041">8 x 32</text>
+
+  <rect x="585" y="80" width="130" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="650" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#04342c">spi_ctrl_fsm</text>
+  <text x="650" y="125" text-anchor="middle" font-size="12" fill="#085041">frame sequencing</text>
+
+  <rect x="585" y="180" width="130" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="650" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#04342c">spi_clk_gen</text>
+  <text x="650" y="225" text-anchor="middle" font-size="12" fill="#085041">tick + SCLK</text>
+
+  <rect x="585" y="280" width="130" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="650" y="306" text-anchor="middle" font-size="14" font-weight="bold" fill="#04342c">spi_shifter</text>
+  <text x="650" y="325" text-anchor="middle" font-size="12" fill="#085041">TX / RX shift regs</text>
+
+  <!-- arrows -->
+  <line x1="140" y1="170" x2="193" y2="120" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="193" y1="135" x2="140" y2="190" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="20" y="245" font-size="11" fill="#444">to DUT: PSEL, PENABLE,</text>
+  <text x="20" y="259" font-size="11" fill="#444">PWRITE, PADDR, PWDATA</text>
+  <text x="20" y="281" font-size="11" fill="#444">from DUT: PRDATA,</text>
+  <text x="20" y="295" font-size="11" fill="#444">PREADY, PSLVERR</text>
+
+  <line x1="395" y1="110" x2="428" y2="110" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="560" y1="110" x2="583" y2="110" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="295" y1="150" x2="295" y2="188" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="650" y1="140" x2="650" y2="178" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <line x1="650" y1="240" x2="650" y2="278" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M495 140 L495 160 L560 160 L560 300 L583 300" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M650 340 L650 410 L562 410" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M430 410 L360 410 L360 152" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <!-- interrupt out -->
+  <line x1="295" y1="250" x2="295" y2="508" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="305" y="525" font-size="12" fill="#444">irq</text>
+
+  <!-- SPI pins -->
+  <line x1="715" y1="200" x2="758" y2="262" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="742" y="215" font-size="11" fill="#444">SCLK</text>
+  <line x1="715" y1="100" x2="800" y2="100" stroke="#444" stroke-width="1.4"/>
+  <line x1="800" y1="100" x2="800" y2="248" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="808" y="160" font-size="11" fill="#444">CS_n[3:0]</text>
+  <line x1="715" y1="300" x2="758" y2="300" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="737" y="294" text-anchor="middle" font-size="11" fill="#444">MOSI</text>
+  <line x1="820" y1="320" x2="820" y2="330" stroke="#444" stroke-width="1.4"/>
+  <path d="M820 320 L820 360 L717 360 L717 335" fill="none" stroke="#444" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="770" y="376" text-anchor="middle" font-size="11" fill="#444">MISO</text>
+
+  <!-- legend -->
+  <rect x="20" y="420" width="14" height="14" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="40" y="432" font-size="12" fill="#333">APB side</text>
+  <rect x="20" y="442" width="14" height="14" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="40" y="454" font-size="12" fill="#333">SPI side</text>
+</svg>
